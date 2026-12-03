@@ -842,38 +842,43 @@
 						<div class="col-md-offset-1 col-md-5 col-sm-6">
 							<div class="single-contact-box">
 								<div class="contact-form">
-									<form method="post" action=”mailto:softwaredevr@gmail.com” enctype="text/plain">
+									<form name="contact" method="POST" action="/portfolio/" data-netlify="true" netlify-honeypot="bot-field">
+										<input type="hidden" name="form-name" value="contact">
+										<p class="contact-honeypot" hidden>
+											<label>Don't fill this out if you're human: <input name="bot-field" tabindex="-1" autocomplete="off"></label>
+										</p>
 										<div class="row">
 											<div class="col-sm-6 col-xs-12">
 												<div class="form-group">
-												  <input type="text" class="form-control" id="name" placeholder="Name*" name="name">
+												  <input type="text" class="form-control" id="name" placeholder="Name*" name="name" autocomplete="name" aria-label="Name" required>
 												</div><!--/.form-group-->
 											</div><!--/.col-->
 											<div class="col-sm-6 col-xs-12">
 												<div class="form-group">
-													<input type="email" class="form-control" id="email" placeholder="Email*" name="email">
+													<input type="email" class="form-control" id="email" placeholder="Email*" name="email" autocomplete="email" aria-label="Email" required>
 												</div><!--/.form-group-->
 											</div><!--/.col-->
 										</div><!--/.row-->
 										<div class="row">
 											<div class="col-sm-12">
 												<div class="form-group">
-													<input type="text" class="form-control" id="subject" placeholder="Subject" name="subject">
+													<input type="text" class="form-control" id="subject" placeholder="Subject" name="subject" autocomplete="off" aria-label="Subject">
 												</div><!--/.form-group-->
 											</div><!--/.col-->
 										</div><!--/.row-->
 										<div class="row">
 											<div class="col-sm-12">
 												<div class="form-group">
-													<textarea class="form-control" rows="8" id="comment" placeholder="Message" ></textarea>
+													<textarea class="form-control" rows="8" id="message" name="message" placeholder="Message*" aria-label="Message" required></textarea>
 												</div><!--/.form-group-->
 											</div><!--/.col-->
 										</div><!--/.row-->
 										<div class="row">
 											<div class="col-sm-12">
 												<div class="single-contact-btn">
-													<a class="contact-btn" href="javascript:buildEmailLink()" type="submit" role="button" target="_blank">submit</a>
+													<button class="contact-btn" type="submit">submit</button>
 												</div><!--/.single-single-contact-btn-->
+												<p id="contact-status" class="contact-status" role="status" aria-live="polite" hidden></p>
 											</div><!--/.col-->
 										</div><!--/.row-->
 									</form><!--/form-->
