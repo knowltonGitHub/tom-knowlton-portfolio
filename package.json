@@ -4,10 +4,13 @@
   "description": "pig game",
   "main": "script.js",
   "scripts": {
-    "test": "exit 0"
+    "test": "node --test test/*.test.mjs"
   },
   "author": "",
   "license": "ISC",
+  "dependencies": {
+    "@netlify/blobs": "^10.7.13"
+  },
   "publishConfig": {
     "@knowltongithub:registry": "https://npm.pkg.github.com"
   }
