@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Tom Knowlton – Visit Stats</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Private visit stats for Tom Knowlton's portfolio.">
+  <meta name="theme-color" content="#ffe7cb">
+  <link rel="icon" href="../assets/logo/favicon.png">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Poppins:300,400,500,600,700">
+  <link rel="stylesheet" href="stats.css">
+</head>
+<body>
+  <!-- Private page. Do not record a page view from here, and do not link here from public navigation. -->
+  <a class="skip" href="#main">Skip to visit stats</a>
+  <div class="top-stack">
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="../">Tom Knowlton</a>
+        <nav class="header-nav" aria-label="Site">
+          <a class="header-link" href="../">Portfolio</a>
+          <a class="header-link" href="../case-studies/">Case studies</a>
+          <a class="header-link" href="../demo/intake/">Intake demo</a>
+        </nav>
+      </div>
+    </header>
+  </div>
+  <div class="stripe" aria-hidden="true"></div>
+
+  <main id="main">
+    <div class="wrap">
+      <section id="gate" class="card">
+        <p class="eyebrow">Private</p>
+        <h1>Visit stats</h1>
+        <p class="lede">Enter your Stats Token to view visit counts. After it checks out, this browser saves it and opens the numbers next time.</p>
+        <p id="gate-loading" class="status" hidden>Loading your stats…</p>
+        <form id="token-form" autocomplete="off" novalidate>
+          <div class="field">
+            <label for="stats-token">Stats Token</label>
+            <input id="stats-token" name="stats-token" type="password" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" inputmode="text" enterkeyhint="go" aria-describedby="token-hint" required>
+            <p id="token-hint" class="hint">Masked while you type. It is saved on this device only after it is accepted.</p>
+          </div>
+          <p id="gate-error" class="error" hidden role="alert"></p>
+          <button class="btn" id="token-submit" type="submit">View stats</button>
+        </form>
+        <script>
+          try {
+            if (localStorage.getItem("knowlton-stats-token")) {
+              document.getElementById("token-form").hidden = true;
+              document.getElementById("gate-loading").hidden = false;
+            }
+          } catch (error) {
+            /* Storage can be blocked. The sign-in card still works. */
+          }
+        </script>
+        <noscript>
+          <p class="error">This page needs JavaScript to load visit stats.</p>
+        </noscript>
+      </section>
+
+      <section id="dashboard" hidden aria-labelledby="dash-title">
+        <header class="card dash-head">
+          <div class="dash-title">
+            <p class="eyebrow">Private</p>
+            <h1 id="dash-title" tabindex="-1">Visit stats</h1>
+          </div>
+          <div class="actions">
+            <button class="btn" id="refresh" type="button">Refresh</button>
+            <button class="btn btn-ghost" id="clear-token" type="button">Clear token</button>
+          </div>
+        </header>
+
+        <p id="dash-error" class="error" hidden role="alert"></p>
+
+        <div id="stats-body">
+          <p id="storage-note" class="note" hidden></p>
+          <p class="updated" id="updated" aria-live="polite">Last updated</p>
+          <div class="summary">
+            <article class="metric">
+              <p class="metric-label">Total Visits</p>
+              <p class="metric-value" id="total-visits">0</p>
+            </article>
+            <article class="metric">
+              <p class="metric-label">Unique Visitors</p>
+              <p class="metric-value" id="unique-visitors">0</p>
+            </article>
+          </div>
+
+          <section class="card" aria-labelledby="by-page-title">
+            <h2 id="by-page-title">By page</h2>
+            <p class="section-note">Visits on each public page.</p>
+            <div id="by-page" class="bars"></div>
+          </section>
+
+          <section class="card" aria-labelledby="by-ref-title">
+            <h2 id="by-ref-title">By cold-email tag <span class="h-note">(ref)</span></h2>
+            <p class="section-note">Each ref tag from a cold-email link.</p>
+            <div id="by-ref" class="bars"></div>
+          </section>
+
+          <section aria-labelledby="recent-title">
+            <h2 class="section-title" id="recent-title">Recent tagged visits</h2>
+            <div id="recent" class="recent"></div>
+          </section>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p><a href="../">Back to portfolio</a></p>
+      <p>Tom Knowlton · <a href="mailto:softwaredevr@gmail.com">softwaredevr@gmail.com</a></p>
+    </div>
+  </footer>
+  <script src="stats.js"></script>
+</body>
+</html>

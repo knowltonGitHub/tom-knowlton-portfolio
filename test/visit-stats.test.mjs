@@ -383,4 +383,36 @@ describe("pages", () => {
     assert.match(beacon, /page: page, ref: ref/);
     assert.equal(beacon.includes("visitor-count"), false);
   });
+
+  it("keeps the stats dashboard private, unlisted, and off the visit beacon", () => {
+    const stats = readFileSync(new URL("portfolio/stats/index.html", root), "utf8");
+    const script = readFileSync(new URL("portfolio/stats/stats.js", root), "utf8");
+    const studies = readFileSync(new URL("portfolio/case-studies/index.html", root), "utf8");
+    const portfolio = readFileSync(new URL("portfolio/index.html", root), "utf8");
+    const intake = readFileSync(new URL("portfolio/demo/intake/index.html", root), "utf8");
+    const config = readFileSync(new URL("netlify.toml", root), "utf8");
+
+    assert.match(stats, /<meta\s+name="robots"\s+content="noindex,\s*nofollow"\s*>/);
+    assert.equal(stats.includes("visit-beacon"), false);
+    assert.match(stats, /type="password"/);
+    assert.match(stats, />Refresh</);
+    assert.match(stats, />Clear token</);
+    assert.match(stats, /Total Visits/);
+    assert.match(stats, /Unique Visitors/);
+    assert.match(stats, /By cold-email tag/);
+    assert.match(stats, /Recent tagged visits/);
+    assert.match(script, /x-stats-token/);
+    assert.match(script, /localStorage/);
+    assert.match(script, /\/\.netlify\/functions\/visit-stats/);
+    assert.match(script, /Direct \/ untagged/);
+    assert.match(script, /"Portfolio"/);
+    assert.match(script, /"Case Studies"/);
+    assert.match(script, /"Intake Demo"/);
+    assert.equal(script.includes('method: "POST"'), false);
+    assert.equal(/href\s*=\s*["'][^"']*stats\/?/i.test(portfolio), false);
+    assert.equal(/href\s*=\s*["'][^"']*stats\/?/i.test(studies), false);
+    assert.equal(/href\s*=\s*["'][^"']*stats\/?/i.test(intake), false);
+    assert.match(config, /\/portfolio\/stats/);
+    assert.match(config, /noindex, nofollow/);
+  });
 });

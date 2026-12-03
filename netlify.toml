@@ -19,3 +19,18 @@
   to = "/404"
   status = 404
   force = true
+
+# The stats page is unlisted. Keep it out of search indexes.
+[[headers]]
+  for = "/portfolio/stats"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    Referrer-Policy = "no-referrer"
+    Cache-Control = "no-store"
+
+[[headers]]
+  for = "/portfolio/stats/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    Referrer-Policy = "no-referrer"
+    Cache-Control = "no-store"
