@@ -763,6 +763,7 @@ span.single-timeline-horizontal.spacial-horizontal-line {width: 88px;}
     border-bottom: 1px solid #000000;
 }
 .single-contact-box {padding-top: 100px;}
+.contact-form {position: relative;}
 .contact-form  .form-group {
     margin-bottom: 20px;
     
@@ -797,25 +798,66 @@ span.single-timeline-horizontal.spacial-horizontal-line {width: 88px;}
     -o-transition:.5s;
     transition: .5s;
 }
-.contact-form .single-contact-btn .contact-btn ,
-.contact-form .single-contact-btn .contact-btn:focus {
-    margin-top:0px;
+.contact-form .single-contact-btn .contact-btn,
+.contact-form .single-contact-btn .contact-btn:focus,
+.contact-form .single-contact-btn .contact-btn:hover {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    align-self: stretch;
+    width: 100%;
+    height: auto;
+    margin-top: 0px;
+    padding: 0;
     outline: 0 !important;
-    border:0;
+    border: 0;
+    background: transparent;
     color: #fff;
     border-radius: 0px;
-    font-size:14px;
-    -webkit-transition: .5s; 
-    -moz-transition:.5s; 
-    -ms-transition:.5s; 
-    -o-transition:.5s;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1;
+    text-transform: capitalize;
+    cursor: pointer;
+    -webkit-appearance: none;
+    appearance: none;
+    -webkit-transition: .5s;
+    -moz-transition: .5s;
+    -ms-transition: .5s;
+    -o-transition: .5s;
     transition: .5s;
-    
+}
+.contact-form .single-contact-btn .contact-btn:disabled {
+    cursor: progress;
+    opacity: 0.75;
 }
 .single-contact-btn:hover{
     background: #2c85f9;
     border: 1px solid #2c85f9;
     box-shadow: 0 5px 20px rgba(0,0,0,.2);
+}
+.contact-honeypot {
+    position: absolute !important;
+    height: 1px;
+    width: 1px;
+    overflow: hidden;
+    clip: rect(1px, 1px, 1px, 1px);
+    white-space: nowrap;
+}
+.contact-status {
+    margin: 14px 0 0;
+    text-align: center;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.5;
+    color: #243049;
+}
+.contact-status.is-success {
+    color: #0d5c2c;
+}
+.contact-status.is-error {
+    color: #8e1b1b;
 }
 
 /*--contct button--*/
