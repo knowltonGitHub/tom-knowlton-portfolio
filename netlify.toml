@@ -1,0 +1,21 @@
+# The site is served from the repository root so the portfolio stays at /portfolio/.
+# Cold-email stats stay private: set STATS_TOKEN in the Netlify UI
+# (Project configuration → Environment variables) before using the read endpoint.
+[build]
+  publish = "."
+  command = "npm ci"
+  functions = "netlify/functions"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+[functions]
+  node_bundler = "esbuild"
+
+# Keep function source from being served as a public file.
+# This does not affect /.netlify/functions/visit-stats.
+[[redirects]]
+  from = "/netlify/*"
+  to = "/404"
+  status = 404
+  force = true
