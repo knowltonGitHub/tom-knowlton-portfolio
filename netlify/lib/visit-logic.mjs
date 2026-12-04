@@ -13,6 +13,15 @@ const ALLOWED_PAGES = new Set([
   "/portfolio/",
   "/portfolio/demo/intake/",
   "/portfolio/case-studies/",
+  "/portfolio/industries/",
+  "/portfolio/industries/veterinary/",
+  "/portfolio/industries/dental/",
+  "/portfolio/industries/physical-therapy/",
+  "/portfolio/industries/chiropractic/",
+  "/portfolio/industries/counseling/",
+  "/portfolio/industries/property-management/",
+  "/portfolio/pricing/",
+  "/portfolio/pilot/central-valley/",
 ]);
 
 const BOT_SNIPPETS = [

@@ -5,12 +5,30 @@
   var PAGE_LABELS = {
     "/portfolio/": "Portfolio",
     "/portfolio/case-studies/": "Case Studies",
-    "/portfolio/demo/intake/": "Intake Demo"
+    "/portfolio/demo/intake/": "Intake Demo",
+    "/portfolio/industries/": "Industries",
+    "/portfolio/industries/veterinary/": "Veterinary",
+    "/portfolio/industries/dental/": "Dental",
+    "/portfolio/industries/physical-therapy/": "Physical Therapy",
+    "/portfolio/industries/chiropractic/": "Chiropractic",
+    "/portfolio/industries/counseling/": "Counseling",
+    "/portfolio/industries/property-management/": "Property Management",
+    "/portfolio/pricing/": "Pricing",
+    "/portfolio/pilot/central-valley/": "Central Valley Pilot"
   };
   var KNOWN_PAGES = [
     "/portfolio/",
     "/portfolio/case-studies/",
-    "/portfolio/demo/intake/"
+    "/portfolio/demo/intake/",
+    "/portfolio/industries/",
+    "/portfolio/industries/veterinary/",
+    "/portfolio/industries/dental/",
+    "/portfolio/industries/physical-therapy/",
+    "/portfolio/industries/chiropractic/",
+    "/portfolio/industries/counseling/",
+    "/portfolio/industries/property-management/",
+    "/portfolio/pricing/",
+    "/portfolio/pilot/central-valley/"
   ];
 
   var gate = document.getElementById("gate");

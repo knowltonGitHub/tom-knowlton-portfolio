@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Veterinary intake forms · Tom Knowlton</title>
+  <meta name="description" content="Online new-pet intake for veterinary clinics: vaccine records, treatment consent, and a sample form. Nothing you enter in the sample is saved.">
+  <meta name="theme-color" content="#ffe7cb">
+  <link rel="icon" href="../../assets/logo/favicon.png">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Poppins:300,400,500,600,700">
+  <link rel="stylesheet" href="../../assets/css/pages.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="top-stack">
+    <p class="demo-banner">Demo only: nothing you enter on this page is saved or sent.</p>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="../../">Tom Knowlton</a>
+        <nav class="header-nav" aria-label="Site">
+          <a class="header-link" href="../../">Portfolio</a>
+          <a class="header-link" href="../" aria-current="page">Industries</a>
+          <a class="header-link" href="../../pricing/">Pricing</a>
+          <a class="header-link" href="../../case-studies/">Case studies</a>
+        </nav>
+      </div>
+    </header>
+  </div>
+  <div class="stripe" aria-hidden="true"></div>
+
+  <main id="main">
+    <div class="wrap">
+      <header class="card">
+        <p class="eyebrow">Veterinary clinics</p>
+        <h1>New-pet paperwork, finished before the visit</h1>
+        <p class="lede">I build the online intake a veterinary clinic sends instead of a clipboard or a PDF. The owner answers on a phone. The clinic gets an email that a chart is ready. The answers stay in the clinic's own Jotform account.</p>
+        <div class="cta-row">
+          <a class="btn" href="#sample-form">Try the sample intake</a>
+          <a class="btn btn-secondary" href="#ask">Email your current form</a>
+        </div>
+      </header>
+
+      <section class="card" aria-labelledby="pain-title">
+        <h2 id="pain-title">What still starts on paper</h2>
+        <div class="prose">
+          <ul>
+            <li>A new-client sheet and pet history, filled in the lobby and typed into the practice software later</li>
+            <li>Vaccine records photographed or faxed, then separated from the chart</li>
+            <li>Treatment consent signed on a clipboard</li>
+            <li>A PDF the owner downloads, prints, fills out, and scans back</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="how-title">
+        <h2 id="how-title">How it works</h2>
+        <ol class="process">
+          <li>You email the PDF or the paper form the clinic uses today.</li>
+          <li>I email a written outline: the questions, what changes for a sick visit or a surgery consult, and who is notified. The outline is free.</li>
+          <li>After you approve it, I build the form in the clinic's Jotform account.</li>
+          <li>You try a test link and email me what to change.</li>
+          <li>You send the link to owners. I can stay on a maintenance plan, or you can edit the form yourself.</li>
+        </ol>
+        <div class="prose">
+          <p>Setup and monthly maintenance prices are on the <a href="../../pricing/">pricing page</a>.</p>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="security-title">
+        <h2 id="security-title">Where the answers live</h2>
+        <div class="prose">
+          <p>Pet information is not a human medical record. It still should not sit in a personal inbox. The form is built in the clinic's own Jotform account. Owners send answers there, not to me.</p>
+          <p>Jotform serves every form over TLS. I can turn on Jotform's form encryption so the answers are encrypted at rest and only the person who holds the password can read them. Notification emails then say an intake arrived, without the answers in the email. I do not keep a copy on my computers. You can remove my access when the form is handed off.</p>
+          <p>Jotform's dedicated SOC 2 Type II environment is an Enterprise option, priced by Jotform. A typical clinic does not need it for this form. I will say which plan fits your volume in the written outline, before you subscribe.</p>
+        </div>
+      </section>
+
+      <section class="card" id="sample-form" aria-labelledby="sample-title">
+        <h2 id="sample-title">Try a sample new-pet intake</h2>
+        <div class="prose">
+          <p>Sample Pet Clinic is fictional. Use made-up answers. The questions change if you choose a sick visit or a surgery consult. Nothing you enter is saved or sent.</p>
+        </div>
+        <noscript>
+          <p class="noscript">This sample needs JavaScript to move between steps. Even then, it does not save or send anything you type.</p>
+        </noscript>
+        <div id="demo-root"></div>
+      </section>
+
+      <section class="card cta" id="ask" aria-labelledby="ask-title">
+        <h2 id="ask-title">Email the form the clinic uses today</h2>
+        <div class="prose">
+          <p>I will reply with a written outline of the online intake. The outline is free, and it comes by email.</p>
+        </div>
+        <div class="cta-row">
+          <a class="btn" href="mailto:softwaredevr@gmail.com?subject=Veterinary%20intake%20form">Email softwaredevr@gmail.com</a>
+          <a class="btn btn-secondary" href="../../#contact">Use the contact form</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p><a href="../../">Portfolio</a> · <a href="../../pricing/">Pricing</a> · <a href="../../case-studies/">Case studies</a></p>
+      <p>Tom Knowlton · Independent consultant, Lehi, Utah · <a href="mailto:softwaredevr@gmail.com">softwaredevr@gmail.com</a></p>
+    </div>
+  </footer>
+  <script type="application/json" id="demo-config">
+  {
+    "kicker": "Fictional clinic",
+    "formTitle": "New pet intake",
+    "refPrefix": "PET",
+    "nameFields": ["owner-first", "owner-last"],
+    "reviewButton": "Review intake",
+    "finishButton": "Finish intake",
+    "doneTitle": "Intake finished",
+    "doneLede": "Intake complete",
+    "doneBody": "This is the screen a pet owner would see after sending the form. This demo stops here: nothing was saved, and no one was notified.",
+    "recap": "{owner-first} {owner-last} requested a {visit-time} visit for {pet-name} ({species}) on {visit-date}.",
+    "nextSteps": [
+      "Store the answers in the clinic's own form account. They are not kept on the developer's computer.",
+      "Email the clinic that a new pet intake is ready to review.",
+      "Route it to the front desk so the chart can be opened before the visit.",
+      "A staff member opens the chart without retyping the paper form."
+    ],
+    "steps": [
+      {
+        "id": "visit",
+        "label": "Visit",
+        "title": "The visit",
+        "lead": "Use made-up answers. Nothing is saved. Later questions depend on the reason you choose.",
+        "fields": [
+          {
+            "type": "radio",
+            "id": "patient-type",
+            "legend": "New or returning pet?",
+            "required": true,
+            "error": "Choose new or returning.",
+            "options": [
+              {"value": "new", "title": "New pet", "meta": "First visit with this clinic", "summary": "New pet"},
+              {"value": "returning", "title": "Returning pet", "meta": "We have seen this pet before", "summary": "Returning pet"}
+            ]
+          },
+          {
+            "type": "text",
+            "id": "pet-name",
+            "label": "Pet's name",
+            "required": true,
+            "min": 1,
+            "error": "Enter the pet's name.",
+            "autocomplete": "off"
+          },
+          {
+            "type": "select",
+            "id": "species",
+            "label": "Species",
+            "required": true,
+            "error": "Choose a species.",
+            "options": ["Dog", "Cat", "Bird", "Rabbit", "Other"]
+          },
+          {
+            "type": "radio",
+            "id": "reason",
+            "legend": "Reason for the visit",
+            "required": true,
+            "error": "Choose a reason for the visit.",
+            "options": [
+              {"value": "wellness", "title": "Wellness", "meta": "Exam or preventive care", "summary": "wellness"},
+              {"value": "sick", "title": "Sick visit", "meta": "The pet is not well", "summary": "sick"},
+              {"value": "vaccines", "title": "Vaccines", "meta": "Shots or a vaccine check", "summary": "vaccine"},
+              {"value": "surgery", "title": "Surgery consult", "meta": "A procedure is being discussed", "summary": "surgery consult"}
+            ]
+          },
+          {
+            "type": "date",
+            "id": "visit-date",
+            "label": "Preferred date",
+            "required": true,
+            "dateRule": "future",
+            "error": "Choose a preferred date."
+          },
+          {
+            "type": "radio",
+            "id": "visit-time",
+            "legend": "Time of day",
+            "required": true,
+            "columns": 3,
+            "error": "Choose a time of day.",
+            "options": [
+              {"value": "morning", "title": "Morning", "meta": "8:00 to noon", "summary": "morning"},
+              {"value": "afternoon", "title": "Afternoon", "meta": "Noon to 4:00", "summary": "afternoon"},
+              {"value": "evening", "title": "Late afternoon", "meta": "4:00 to 6:00", "summary": "late afternoon"}
+            ]
+          }
+        ]
+      },
+      {
+        "id": "owner",
+        "label": "Owner",
+        "title": "The owner",
+        "lead": "Used to reach the owner about this visit.",
+        "fields": [
+          {
+            "type": "group",
+            "id": "owner-name",
+            "layout": "grid two",
+            "fields": [
+              {"type": "text", "id": "owner-first", "label": "First name", "required": true, "name": true, "autocomplete": "given-name", "error": "Enter a first name."},
+              {"type": "text", "id": "owner-last", "label": "Last name", "required": true, "name": true, "autocomplete": "family-name", "error": "Enter a last name."}
+            ]
+          },
+          {"type": "tel", "id": "phone", "label": "Mobile phone", "required": true, "placeholder": "(801) 555-0142", "error": "Enter a 10-digit phone number."},
+          {"type": "email", "id": "email", "label": "Email", "required": true, "placeholder": "name@example.com", "error": "Enter an email address like name@example.com."},
+          {"type": "text", "id": "city", "label": "City", "required": true, "min": 2, "autocomplete": "address-level2", "error": "Enter a city."}
+        ]
+      },
+      {
+        "id": "pet",
+        "label": "Pet",
+        "title": "About the pet",
+        "lead": "A sick visit and a surgery consult add a few questions. The other reasons skip them.",
+        "fields": [
+          {"type": "text", "id": "breed", "label": "Breed", "required": true, "min": 2, "error": "Enter a breed, or type Mix."},
+          {
+            "type": "radio",
+            "id": "sex",
+            "legend": "Sex",
+            "required": true,
+            "columns": 3,
+            "error": "Choose a sex.",
+            "options": [
+              {"value": "female", "title": "Female", "summary": "Female"},
+              {"value": "male", "title": "Male", "summary": "Male"},
+              {"value": "unknown", "title": "Not sure", "summary": "Not sure"}
+            ]
+          },
+          {
+            "type": "select",
+            "id": "age-range",
+            "label": "Age",
+            "required": true,
+            "error": "Choose an age range.",
+            "options": ["Under 1 year", "1 to 7 years", "8 years or older"]
+          },
+          {"type": "textarea", "id": "medications", "label": "Current medications", "required": true, "min": 2, "hint": "Type None if the pet does not take any.", "error": "List medications, or type None."},
+          {"type": "textarea", "id": "allergies", "label": "Allergies", "required": true, "min": 2, "hint": "Type None if you know of none.", "error": "List allergies, or type None."},
+          {
+            "type": "group",
+            "id": "sick-fields",
+            "showWhen": {"id": "reason", "value": "sick"},
+            "fields": [
+              {"type": "textarea", "id": "symptoms", "label": "What is going on?", "required": true, "min": 10, "error": "Describe the problem in a sentence or two."}
+            ]
+          },
+          {
+            "type": "group",
+            "id": "surgery-fields",
+            "showWhen": {"id": "reason", "value": "surgery"},
+            "fields": [
+              {"type": "textarea", "id": "procedure", "label": "What procedure is this consult for?", "required": true, "min": 3, "error": "Name the procedure, even approximately."},
+              {
+                "type": "checks",
+                "id": "fasting",
+                "legend": "Before a procedure",
+                "required": true,
+                "error": "Confirm the fasting note.",
+                "options": [
+                  {"value": "told", "label": "I understand a real clinic would give fasting instructions. This sample does not."}
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "records",
+        "label": "Records",
+        "title": "Vaccine records",
+        "lead": "A photo is previewed here and is not uploaded.",
+        "fields": [
+          {
+            "type": "radio",
+            "id": "vaccines",
+            "legend": "Are vaccines up to date?",
+            "required": true,
+            "error": "Tell us whether vaccines are up to date.",
+            "options": [
+              {"value": "yes", "title": "Yes", "summary": "Up to date"},
+              {"value": "no", "title": "No", "summary": "Not up to date"},
+              {"value": "unsure", "title": "Not sure", "summary": "Not sure"}
+            ]
+          },
+          {
+            "type": "file",
+            "id": "vaccine-record",
+            "label": "Vaccine record",
+            "optional": true,
+            "sampleLabel": "Use a sample record",
+            "sampleTitle": "Sample vaccine record",
+            "sampleNote": "SAMPLE PET CLINIC    NOT A REAL DOCUMENT",
+            "sampleFile": "sample-vaccine-record.png",
+            "sampleLines": [["PET", "Moss"], ["RECORD", "Rabies, sample"], ["DATE", "Not a real date"]]
+          }
+        ]
+      },
+      {
+        "id": "sign",
+        "label": "Sign",
+        "title": "Consent and signature",
+        "lead": "This is sample text for a fictional clinic. It is not a real consent form.",
+        "fields": [
+          {
+            "type": "policies",
+            "id": "policies",
+            "items": [
+              {
+                "id": "treatment-ok",
+                "title": "Treatment consent",
+                "paragraphs": ["Sample Pet Clinic would use this intake to prepare for the visit you requested. A real consent covers the care the veterinarian recommends and the risks they explain. This paragraph is sample text for a fictional clinic, not a consent to treat an animal."],
+                "label": "I have read the sample treatment consent.",
+                "error": "Confirm the sample treatment consent."
+              },
+              {
+                "id": "cancel-ok",
+                "title": "Cancellation note",
+                "paragraphs": ["A real clinic may ask for notice when an owner cannot keep a visit. This sample does not charge a fee, and it does not book a visit."],
+                "label": "I have read the sample cancellation note.",
+                "error": "Confirm the sample cancellation note."
+              }
+            ]
+          },
+          {"type": "signature", "id": "signature", "label": "Type your full name"}
+        ]
+      }
+    ]
+  }
+  </script>
+  <script src="../../assets/js/industry-demo.js"></script>
+  <script src="../../assets/js/visit-beacon.js"></script>
+</body>
+</html>

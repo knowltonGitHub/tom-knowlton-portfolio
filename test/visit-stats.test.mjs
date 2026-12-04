@@ -73,14 +73,25 @@ describe("visit filters", () => {
     assert.equal(isBotUserAgent(`${CHROME} HeadlessChrome`), true);
   });
 
-  it("keeps only the three public pages and campaign-style ref tags", () => {
+  it("keeps the public pages, industry pages, pricing, the pilot, and campaign-style ref tags", () => {
     assert.equal(normalizePage("/portfolio"), "/portfolio/");
     assert.equal(normalizePage("/portfolio/index.html"), "/portfolio/");
     assert.equal(normalizePage("/portfolio/demo/intake/"), "/portfolio/demo/intake/");
     assert.equal(normalizePage("/portfolio/demo/intake/index.html"), "/portfolio/demo/intake/");
     assert.equal(normalizePage("/portfolio/case-studies"), "/portfolio/case-studies/");
     assert.equal(normalizePage("https://example.com/portfolio/case-studies/?ref=cvpm"), "/portfolio/case-studies/");
+    assert.equal(normalizePage("/portfolio/industries"), "/portfolio/industries/");
+    assert.equal(normalizePage("/portfolio/industries/veterinary/"), "/portfolio/industries/veterinary/");
+    assert.equal(normalizePage("/portfolio/industries/dental/index.html"), "/portfolio/industries/dental/");
+    assert.equal(normalizePage("/portfolio/industries/physical-therapy/"), "/portfolio/industries/physical-therapy/");
+    assert.equal(normalizePage("/portfolio/industries/chiropractic/"), "/portfolio/industries/chiropractic/");
+    assert.equal(normalizePage("/portfolio/industries/counseling/"), "/portfolio/industries/counseling/");
+    assert.equal(normalizePage("/portfolio/industries/property-management/"), "/portfolio/industries/property-management/");
+    assert.equal(normalizePage("/portfolio/pricing/"), "/portfolio/pricing/");
+    assert.equal(normalizePage("/portfolio/pilot/central-valley/"), "/portfolio/pilot/central-valley/");
     assert.equal(normalizePage("/portfolio/demo/intake/secret"), null);
+    assert.equal(normalizePage("/portfolio/industries/veterinary/secret"), null);
+    assert.equal(normalizePage("/portfolio/pilot/"), null);
     assert.equal(normalizePage("/etc/passwd"), null);
 
     assert.equal(normalizeRef(""), "");
@@ -414,5 +425,135 @@ describe("pages", () => {
     assert.equal(/href\s*=\s*["'][^"']*stats\/?/i.test(intake), false);
     assert.match(config, /\/portfolio\/stats/);
     assert.match(config, /noindex, nofollow/);
+    assert.match(script, /"Veterinary"/);
+    assert.match(script, /"Pricing"/);
+    assert.match(script, /"Central Valley Pilot"/);
+  });
+});
+
+describe("new portfolio pages", () => {
+  const root = new URL("../", import.meta.url);
+  const tracked = [
+    ["portfolio/industries/index.html", "/portfolio/industries/", "Industries"],
+    ["portfolio/industries/veterinary/index.html", "/portfolio/industries/veterinary/", "Veterinary"],
+    ["portfolio/industries/dental/index.html", "/portfolio/industries/dental/", "Dental"],
+    ["portfolio/industries/physical-therapy/index.html", "/portfolio/industries/physical-therapy/", "Physical Therapy"],
+    ["portfolio/industries/chiropractic/index.html", "/portfolio/industries/chiropractic/", "Chiropractic"],
+    ["portfolio/industries/counseling/index.html", "/portfolio/industries/counseling/", "Counseling"],
+    ["portfolio/industries/property-management/index.html", "/portfolio/industries/property-management/", "Property Management"],
+    ["portfolio/pricing/index.html", "/portfolio/pricing/", "Pricing"],
+    ["portfolio/pilot/central-valley/index.html", "/portfolio/pilot/central-valley/", "Central Valley Pilot"],
+  ];
+
+  function walkFields(fields, visit) {
+    (fields || []).forEach((field) => {
+      visit(field);
+      if (field.type === "group") walkFields(field.fields, visit);
+    });
+  }
+
+  it("tracks every new page and keeps the pilot unlisted", () => {
+    const stats = readFileSync(new URL("portfolio/stats/stats.js", root), "utf8");
+    const logic = readFileSync(new URL("netlify/lib/visit-logic.mjs", root), "utf8");
+    const portfolio = readFileSync(new URL("portfolio/index.html", root), "utf8");
+    const config = readFileSync(new URL("netlify.toml", root), "utf8");
+    const demo = readFileSync(new URL("portfolio/assets/js/industry-demo.js", root), "utf8");
+    const publicPages = [
+      "portfolio/index.html",
+      "portfolio/case-studies/index.html",
+      "portfolio/demo/intake/index.html",
+      "portfolio/industries/index.html",
+      "portfolio/pricing/index.html",
+      ...tracked.filter((row) => !row[0].includes("pilot")).map((row) => row[0]),
+    ];
+
+    assert.equal(demo.includes("fetch("), false);
+    assert.equal(demo.includes("XMLHttpRequest"), false);
+    assert.equal(demo.includes("sendBeacon"), false);
+    assert.equal(demo.includes("localStorage"), false);
+    assert.match(portfolio, /href="industries\/"/);
+    assert.match(portfolio, /href="pricing\/"/);
+    assert.match(config, /\/portfolio\/pilot\/\*/);
+    assert.match(config, /noindex, nofollow/);
+
+    for (const [file, path, label] of tracked) {
+      const html = readFileSync(new URL(file, root), "utf8");
+      assert.match(html, /visit-beacon\.js/, file);
+      assert.match(html, /pages\.css/, file);
+      assert.match(html, /softwaredevr@gmail\.com/, file);
+      assert.equal(html.includes("tel:"), false, file);
+      assert.equal(/video call|phone call|stop by|in-person|zoom\.us/i.test(html), false, file);
+      assert.match(stats, new RegExp(path.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
+      assert.match(stats, new RegExp(`"${label.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}"`));
+      assert.match(logic, new RegExp(path.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
+      assert.equal(html.includes("visitor-count"), false, file);
+    }
+
+    const pilot = readFileSync(new URL("portfolio/pilot/central-valley/index.html", root), "utf8");
+    assert.match(pilot, /noindex,\s*nofollow/);
+    assert.match(pilot, /Central Valley Property Management/);
+    assert.match(pilot, /no charge|no-cost|At no charge/i);
+    assert.match(pilot, /SOC 2 Type II/);
+    assert.match(pilot, /href="\.\.\/\.\.\/pricing\/"/);
+    for (const file of publicPages) {
+      const html = readFileSync(new URL(file, root), "utf8");
+      assert.equal(html.includes("pilot/central-valley"), false, file);
+      assert.equal(html.includes("Central Valley"), false, file);
+    }
+  });
+
+  it("gives each industry demo a real multi-step config and stores those page views", async () => {
+    const industryFiles = tracked.filter((row) => row[0].includes("/industries/") && !row[0].endsWith("industries/index.html"));
+    assert.equal(industryFiles.length, 6);
+    for (const [file] of industryFiles) {
+      const html = readFileSync(new URL(file, root), "utf8");
+      const match = html.match(/<script type="application\/json" id="demo-config">([\s\S]*?)<\/script>/);
+      assert.ok(match, file);
+      const config = JSON.parse(match[1]);
+      assert.ok(config.steps.length >= 4, file);
+      assert.ok(config.nameFields.length >= 2, file);
+      const ids = new Set();
+      const fields = [];
+      config.steps.forEach((step) => walkFields(step.fields, (field) => {
+        if (!field.id) return;
+        assert.equal(ids.has(field.id), false, `${file} duplicate ${field.id}`);
+        ids.add(field.id);
+        fields.push(field);
+      }));
+      config.nameFields.forEach((id) => assert.equal(ids.has(id), true, `${file} missing ${id}`));
+      assert.equal(fields.some((field) => field.type === "signature"), true, file);
+      assert.equal(fields.some((field) => field.type === "policies"), true, file);
+      assert.equal(html.includes("<form"), false, file);
+    }
+
+    const previous = process.env.STATS_TOKEN;
+    process.env.STATS_TOKEN = "correct-token";
+    const store = memoryStore();
+    try {
+      for (const [, path] of tracked) {
+        const recorded = await handleVisitRequest(
+          post({ page: path, ref: "preview" }, { ip: `203.0.113.${tracked.findIndex((row) => row[1] === path) + 20}` }),
+          { geo: { city: "Lehi", country: { code: "US" }, subdivision: { code: "UT" } } },
+          { loadStore: async () => store }
+        );
+        assert.equal(recorded.status, 200, path);
+        assert.deepEqual(await recorded.json(), { ok: true, stored: true });
+      }
+      const summaryResponse = await handleVisitRequest(
+        new Request("https://example.netlify.app/.netlify/functions/visit-stats", {
+          headers: { "x-stats-token": "correct-token" },
+        }),
+        {},
+        { loadStore: async () => store }
+      );
+      const summary = await summaryResponse.json();
+      assert.equal(summary.byPage["/portfolio/pricing/"], 1);
+      assert.equal(summary.byPage["/portfolio/pilot/central-valley/"], 1);
+      assert.equal(summary.byPage["/portfolio/industries/veterinary/"], 1);
+      assert.equal(summary.recentTagged[0].ref, "preview");
+    } finally {
+      if (previous === undefined) delete process.env.STATS_TOKEN;
+      else process.env.STATS_TOKEN = previous;
+    }
   });
 });

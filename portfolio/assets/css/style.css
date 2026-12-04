@@ -967,7 +967,8 @@ span.single-timeline-horizontal.spacial-horizontal-line {width: 88px;}
 /*-------------------------------------
         12. Intake demo callout
 --------------------------------------*/
-div#intakedemohead.section-heading.text-center h2 {
+div#intakedemohead.section-heading.text-center h2,
+div#industrieshead.section-heading.text-center h2 {
     position: relative;
     top: -50px;
     margin: 0px;
@@ -1024,6 +1025,15 @@ a.intake-demo-btn:focus {
     border-color: #0044ff;
     color: #fff;
     box-shadow: 0 5px 20px rgba(0,0,0,.4);
+}
+.intake-demo-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    justify-content: center;
+}
+.intake-demo-links a.intake-demo-btn {
+    margin: 0;
 }
 @media screen and (max-width: 480px) {
     a.intake-demo-btn,
