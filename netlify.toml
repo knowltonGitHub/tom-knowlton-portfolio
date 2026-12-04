@@ -34,3 +34,10 @@
     X-Robots-Tag = "noindex, nofollow"
     Referrer-Policy = "no-referrer"
     Cache-Control = "no-store"
+
+# The Central Valley pilot is unlisted. Keep it out of search indexes.
+[[headers]]
+  for = "/portfolio/pilot/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    Referrer-Policy = "no-referrer"
