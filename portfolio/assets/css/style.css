@@ -968,7 +968,8 @@ span.single-timeline-horizontal.spacial-horizontal-line {width: 88px;}
         12. Intake demo callout
 --------------------------------------*/
 div#intakedemohead.section-heading.text-center h2,
-div#industrieshead.section-heading.text-center h2 {
+div#industrieshead.section-heading.text-center h2,
+div#automatehead.section-heading.text-center h2 {
     position: relative;
     top: -50px;
     margin: 0px;
@@ -1044,6 +1045,85 @@ a.intake-demo-btn:focus {
         line-height: 1.3;
         padding: 16px 18px;
         white-space: normal;
+    }
+}
+/*-------------------------------------
+        13. What I can automate
+--------------------------------------*/
+.automate {
+    background-color: #fff1e1;
+    padding: 50px 0 90px;
+    border-bottom: 1px solid #000000;
+}
+.automate-lead {
+    max-width: 740px;
+    margin: 4px auto 0;
+    text-align: center;
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 1.6;
+    color: #3c4258;
+}
+.automate-list {
+    list-style: none;
+    margin: 32px 0 18px;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+}
+.automate-list li {
+    background: #fff;
+    border: 1px solid #e4d3bc;
+    border-top: 4px solid #88bbd9;
+    border-radius: 3px;
+    box-shadow: 0 5px 20px rgba(14, 45, 80, 0.08);
+    padding: 16px 18px 18px;
+}
+.automate-num {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: #2c85f9;
+}
+.automate-list h3 {
+    margin: 0 0 6px;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.4;
+    color: #3c4258;
+    text-transform: none;
+}
+.automate-list p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.65;
+    color: #636a82;
+}
+.automate-note {
+    margin: 0 0 28px;
+    text-align: center;
+    font-size: 13px;
+    line-height: 1.5;
+    color: #999fb3;
+}
+.automate-close {
+    max-width: 740px;
+    margin: 0 auto;
+    text-align: center;
+}
+.automate-close p {
+    margin: 0 0 28px;
+    font-size: 16px;
+    line-height: 1.7;
+    color: #636a82;
+}
+@media screen and (min-width: 768px) {
+    .automate-list {
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
     }
 }
 /*========================Thank you=================*/
