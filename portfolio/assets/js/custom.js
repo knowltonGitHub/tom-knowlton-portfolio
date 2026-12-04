@@ -42,17 +42,18 @@ $(document).ready(function(){
 		
 		//=============
 
-		$('li.smooth-menu a').bind("click", function(event) {
+		$('li.smooth-menu a, a.smooth-menu').bind("click", function(event) {
 			event.preventDefault();
 			var anchor = $(this);
+			var headerH = $('nav.navbar').outerHeight() || 90;
 			$('html, body').stop().animate({
-				scrollTop: $(anchor.attr('href')).offset().top - 90
+				scrollTop: $(anchor.attr('href')).offset().top - headerH - 16
 			}, 1200,'easeInOutExpo');
 		});
 		
 		$('body').scrollspy({
 			target:'.navbar-collapse',
-			offset:0
+			offset: ($('nav.navbar').outerHeight() || 90) + 24
 		});
 
 	// 3. Progress-bar
