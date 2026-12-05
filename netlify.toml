@@ -12,6 +12,26 @@
 [functions]
   node_bundler = "esbuild"
 
+# The old clinic intake demo now lives at /portfolio/demo/.
+# force = true so the redirect wins over the landing stub in this folder.
+[[redirects]]
+  from = "/portfolio/demo/intake"
+  to = "/portfolio/demo/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/portfolio/demo/intake/"
+  to = "/portfolio/demo/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/portfolio/demo/intake/index.html"
+  to = "/portfolio/demo/"
+  status = 301
+  force = true
+
 # Keep function source from being served as a public file.
 # This does not affect /.netlify/functions/visit-stats.
 [[redirects]]

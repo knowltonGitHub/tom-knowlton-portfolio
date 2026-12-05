@@ -11,7 +11,9 @@ const MAX_REF_KEYS = 40;
 
 const ALLOWED_PAGES = new Set([
   "/portfolio/",
+  "/portfolio/demo/",
   "/portfolio/demo/intake/",
+  "/portfolio/automate/",
   "/portfolio/case-studies/",
   "/portfolio/industries/",
   "/portfolio/industries/veterinary/",

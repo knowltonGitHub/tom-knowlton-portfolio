@@ -76,8 +76,12 @@ describe("visit filters", () => {
   it("keeps the public pages, industry pages, pricing, the pilot, and campaign-style ref tags", () => {
     assert.equal(normalizePage("/portfolio"), "/portfolio/");
     assert.equal(normalizePage("/portfolio/index.html"), "/portfolio/");
+    assert.equal(normalizePage("/portfolio/demo/"), "/portfolio/demo/");
+    assert.equal(normalizePage("/portfolio/demo/index.html"), "/portfolio/demo/");
     assert.equal(normalizePage("/portfolio/demo/intake/"), "/portfolio/demo/intake/");
     assert.equal(normalizePage("/portfolio/demo/intake/index.html"), "/portfolio/demo/intake/");
+    assert.equal(normalizePage("/portfolio/automate/"), "/portfolio/automate/");
+    assert.equal(normalizePage("/portfolio/automate/index.html"), "/portfolio/automate/");
     assert.equal(normalizePage("/portfolio/case-studies"), "/portfolio/case-studies/");
     assert.equal(normalizePage("https://example.com/portfolio/case-studies/?ref=cvpm"), "/portfolio/case-studies/");
     assert.equal(normalizePage("/portfolio/industries"), "/portfolio/industries/");
@@ -89,7 +93,9 @@ describe("visit filters", () => {
     assert.equal(normalizePage("/portfolio/industries/property-management/"), "/portfolio/industries/property-management/");
     assert.equal(normalizePage("/portfolio/pricing/"), "/portfolio/pricing/");
     assert.equal(normalizePage("/portfolio/pilot/central-valley/"), "/portfolio/pilot/central-valley/");
+    assert.equal(normalizePage("/portfolio/demo/secret"), null);
     assert.equal(normalizePage("/portfolio/demo/intake/secret"), null);
+    assert.equal(normalizePage("/portfolio/automate/secret"), null);
     assert.equal(normalizePage("/portfolio/industries/veterinary/secret"), null);
     assert.equal(normalizePage("/portfolio/pilot/"), null);
     assert.equal(normalizePage("/etc/passwd"), null);
@@ -365,10 +371,10 @@ describe("pages", () => {
 
     for (const sentence of [
       "Tom Knowlton – Selected Case Studies",
-      "Open the sample online intake form",
+      "Open the sample form",
       "Nothing entered in the demo is sent or saved.",
-      "How I help small offices",
-      "A free written outline of how the form would work for your office",
+      "How I help small businesses",
+      "A free written outline of the job, by email",
       "Letters that go out on their own (Buyers Fund)",
       "Reporting accuracy improved by 80%.",
       "One change, updated everywhere (DealerSocket)",
@@ -381,7 +387,8 @@ describe("pages", () => {
     }
 
     assert.match(studies, /href="\.\.\/"/);
-    assert.match(studies, /href="\.\.\/demo\/intake\/"/);
+    assert.match(studies, /href="\.\.\/demo\/"/);
+    assert.equal(studies.includes("demo/intake"), false);
     assert.match(studies, /visit-beacon\.js/);
     assert.match(portfolio, /href="case-studies\/"/);
     assert.match(portfolio, /visit-beacon\.js/);
@@ -443,14 +450,9 @@ describe("new portfolio pages", () => {
     ["portfolio/industries/property-management/index.html", "/portfolio/industries/property-management/", "Property Management"],
     ["portfolio/pricing/index.html", "/portfolio/pricing/", "Pricing"],
     ["portfolio/pilot/central-valley/index.html", "/portfolio/pilot/central-valley/", "Central Valley Pilot"],
+    ["portfolio/automate/index.html", "/portfolio/automate/", "What I automate"],
+    ["portfolio/demo/index.html", "/portfolio/demo/", "Sample form"],
   ];
-
-  function walkFields(fields, visit) {
-    (fields || []).forEach((field) => {
-      visit(field);
-      if (field.type === "group") walkFields(field.fields, visit);
-    });
-  }
 
   it("tracks every new page and keeps the pilot unlisted", () => {
     const stats = readFileSync(new URL("portfolio/stats/stats.js", root), "utf8");
@@ -462,6 +464,8 @@ describe("new portfolio pages", () => {
       "portfolio/index.html",
       "portfolio/case-studies/index.html",
       "portfolio/demo/intake/index.html",
+      "portfolio/demo/index.html",
+      "portfolio/automate/index.html",
       "portfolio/industries/index.html",
       "portfolio/pricing/index.html",
       ...tracked.filter((row) => !row[0].includes("pilot")).map((row) => row[0]),
@@ -502,29 +506,43 @@ describe("new portfolio pages", () => {
     }
   });
 
-  it("gives each industry demo a real multi-step config and stores those page views", async () => {
+  it("points industry pages at one general demo and stores those page views", async () => {
     const industryFiles = tracked.filter((row) => row[0].includes("/industries/") && !row[0].endsWith("industries/index.html"));
     assert.equal(industryFiles.length, 6);
     for (const [file] of industryFiles) {
       const html = readFileSync(new URL(file, root), "utf8");
-      const match = html.match(/<script type="application\/json" id="demo-config">([\s\S]*?)<\/script>/);
-      assert.ok(match, file);
-      const config = JSON.parse(match[1]);
-      assert.ok(config.steps.length >= 4, file);
-      assert.ok(config.nameFields.length >= 2, file);
-      const ids = new Set();
-      const fields = [];
-      config.steps.forEach((step) => walkFields(step.fields, (field) => {
-        if (!field.id) return;
-        assert.equal(ids.has(field.id), false, `${file} duplicate ${field.id}`);
-        ids.add(field.id);
-        fields.push(field);
-      }));
-      config.nameFields.forEach((id) => assert.equal(ids.has(id), true, `${file} missing ${id}`));
-      assert.equal(fields.some((field) => field.type === "signature"), true, file);
-      assert.equal(fields.some((field) => field.type === "policies"), true, file);
+      assert.equal(html.includes("demo-config"), false, file);
+      assert.equal(html.includes("industry-demo.js"), false, file);
+      assert.match(html, /href="\.\.\/\.\.\/demo\/"/, file);
+      assert.match(html, /What I automate/, file);
       assert.equal(html.includes("<form"), false, file);
+      assert.equal(/phone call|stop by|in-person|zoom\.us|video call/i.test(html), false, file);
     }
+
+    const demo = readFileSync(new URL("portfolio/demo/index.html", root), "utf8");
+    const script = readFileSync(new URL("portfolio/demo/request.js", root), "utf8");
+    assert.match(demo, /inbox/);
+    assert.match(demo, /spreadsheet/);
+    assert.match(demo, /type="file"/);
+    assert.match(demo, /electronic signature/i);
+    assert.equal(demo.includes("<form"), false);
+    assert.equal(script.includes("fetch("), false);
+    assert.equal(script.includes("XMLHttpRequest"), false);
+    assert.equal(script.includes("sendBeacon"), false);
+    assert.equal(script.includes("localStorage"), false);
+
+    const pricing = readFileSync(new URL("portfolio/pricing/index.html", root), "utf8");
+    for (const amount of ["$1,500", "$2,800", "$150", "$350", "$650", "$125"]) {
+      assert.equal(pricing.includes(amount), true, amount);
+    }
+    assert.equal(pricing.includes("Form and routing"), false);
+    assert.match(pricing, /SOC 2 Type II/);
+    assert.match(pricing, /Enterprise/);
+
+    const config = readFileSync(new URL("netlify.toml", root), "utf8");
+    assert.match(config, /\/portfolio\/demo\/intake\//);
+    assert.match(config, /\/portfolio\/demo\//);
+    assert.match(config, /status = 301/);
 
     const previous = process.env.STATS_TOKEN;
     process.env.STATS_TOKEN = "correct-token";
