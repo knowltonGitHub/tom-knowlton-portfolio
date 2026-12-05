@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>{{TITLE}} · Admin · Tom Knowlton</title>
+  <meta name="theme-color" content="#ffe7cb">
+  <link rel="icon" href="/portfolio/assets/logo/favicon.png">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Poppins:300,400,500,600,700">
+  <link rel="stylesheet" href="/portfolio/assets/css/pages.css">
+  <style>
+{{CSS}}
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="top-stack">
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="/portfolio/admin/">Tom Knowlton · Admin</a>
+        <nav class="header-nav" aria-label="Admin">
+          <a class="header-link" href="/portfolio/admin/"{{NAV_HOME}}>All documents</a>
+          <a class="header-link" href="/portfolio/">Portfolio</a>
+        </nav>
+      </div>
+    </header>
+  </div>
+  <div class="stripe" aria-hidden="true"></div>
+  <main id="main">
+    <div class="wrap">
+{{BODY}}
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Private admin area · Last synced {{SYNCED}}</p>
+      <p class="lock-note"><button type="button" class="linklike" id="admin-lock" style="background:none;border:0;padding:0;font:inherit;color:#1f2c6c;font-weight:600;cursor:pointer;text-decoration:underline">Lock this browser</button></p>
+    </div>
+  </footer>
+  <script>
+    document.getElementById('admin-lock').addEventListener('click', function () {
+      try { localStorage.removeItem('staticrypt_passphrase'); localStorage.removeItem('staticrypt_expiration'); } catch (e) {}
+      location.href = '/portfolio/admin/';
+    });
+  </script>
+</body>
+</html>

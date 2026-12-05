@@ -1,2 +1,11 @@
 node_modules/
 .netlify/
+
+# Private admin hub. Encrypted pages in portfolio/admin/ are committed.
+# Plaintext sources and StatiCrypt config stay out of this public repo.
+.staticrypt.json
+**/.staticrypt.json
+admin-hub-src/
+**/admin-hub-src/
+admin-hub-password.txt
+**/admin-hub-password.txt

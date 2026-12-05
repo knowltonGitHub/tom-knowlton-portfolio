@@ -1,0 +1,9 @@
+{
+  "name": "tom-admin-hub-builder",
+  "private": true,
+  "description": "Builds the password-locked admin hub for tom-knowlton-portfolio (/portfolio/admin/)",
+  "dependencies": {
+    "marked": "^18.4.0",
+    "staticrypt": "^3.5.4"
+  }
+}
