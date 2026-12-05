@@ -744,6 +744,12 @@ span.single-timeline-horizontal.spacial-horizontal-line {width: 88px;}
     display: flex;
     align-items: center;
     height: 250px;
+    max-width: 100%;
+    overflow: hidden;
+}
+.clients-area > .container {
+    min-width: 0;
+    width: 100%;
 }
 .clients-area .item {padding: 0 25px;}
 

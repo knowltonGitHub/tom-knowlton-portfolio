@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sample new client or request · Tom Knowlton</title>
+  <meta name="description" content="A sample online form for any small business: questions that change, a file upload, and a typed signature. Nothing you enter is saved or sent.">
+  <meta name="theme-color" content="#ffe7cb">
+  <link rel="icon" href="../assets/logo/favicon.png">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Poppins:300,400,500,600,700">
+  <link rel="stylesheet" href="../assets/css/pages.css">
+</head>
+<body>
+  <!-- Demo only. This page has no backend and does not submit, store, or transmit answers. -->
+  <a class="skip" href="#main">Skip to the sample form</a>
+  <div class="top-stack">
+    <p class="demo-banner">Demo only: nothing is saved or sent. A real submission lands in an inbox or a spreadsheet.</p>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="../">Tom Knowlton</a>
+        <nav class="header-nav" aria-label="Site">
+          <a class="header-link" href="../">Portfolio</a>
+          <a class="header-link" href="../automate/">What I automate</a>
+          <a class="header-link" href="../industries/">Industries</a>
+          <a class="header-link" href="../pricing/">Pricing</a>
+          <a class="header-link" href="../case-studies/">Case studies</a>
+          <a class="header-link" href="./" aria-current="page">Demo</a>
+        </nav>
+      </div>
+    </header>
+  </div>
+  <div class="stripe" aria-hidden="true"></div>
+
+  <main id="main">
+    <div class="wrap">
+      <article class="card">
+        <header class="clinic-head">
+          <div class="clinic-mark" aria-hidden="true">
+            <svg viewBox="0 0 48 48" width="48" height="48">
+              <rect width="48" height="48" rx="12" fill="#1f2c6c"/>
+              <text x="24" y="32" text-anchor="middle" fill="#ffffff" font-family="Poppins, sans-serif" font-size="22" font-weight="600">S</text>
+            </svg>
+          </div>
+          <p class="eyebrow">Fictional small business</p>
+          <h1>Sample Company</h1>
+          <p class="lede" id="lede">New client or request</p>
+        </header>
+
+        <p class="intro" id="intro-copy">This is what good online data entry looks like for any small business. Sample Company is fictional. Use made-up answers. The questions change with what you choose, you can attach a file, a typed name stands in for a signature, and you can review everything before you finish.</p>
+        <p class="note" id="where-note">In a real business, finishing this form drops the answers into an inbox, a spreadsheet, or both. Nobody retypes them. This demo stops on this page. Nothing is saved or sent.</p>
+        <p class="prose" id="also-see">Paper forms are one example of what I automate. <a href="../automate/">See the list</a>.</p>
+
+        <noscript>
+          <p class="noscript">This demo needs JavaScript to move between steps. Even then, it does not save or send anything you type.</p>
+        </noscript>
+
+        <div id="wizard">
+          <nav class="progress" id="progress" aria-label="Form progress">
+            <ol>
+              <li class="is-current">
+                <button type="button" data-step="0" aria-current="step"><span class="step-index">1</span><span class="step-name">Request</span></button>
+              </li>
+              <li>
+                <button type="button" data-step="1" disabled><span class="step-index">2</span><span class="step-name">About you</span></button>
+              </li>
+              <li>
+                <button type="button" data-step="2" disabled><span class="step-index">3</span><span class="step-name">Details</span></button>
+              </li>
+              <li>
+                <button type="button" data-step="3" disabled><span class="step-index">4</span><span class="step-name">File</span></button>
+              </li>
+              <li>
+                <button type="button" data-step="4" disabled><span class="step-index">5</span><span class="step-name">Signature</span></button>
+              </li>
+              <li>
+                <button type="button" data-step="5" disabled><span class="step-index">6</span><span class="step-name">Review</span></button>
+              </li>
+            </ol>
+          </nav>
+          <p class="step-status" id="step-status" aria-live="polite">Step 1 of 6: Request</p>
+
+          <div id="error-summary" class="error-summary" tabindex="-1" hidden>
+            <p>Please fix the following:</p>
+            <ul></ul>
+          </div>
+
+          <section class="step" id="step-request" aria-labelledby="request-title">
+            <h2 id="request-title" tabindex="-1">Your request</h2>
+            <p class="step-lead">Tell us what you need. Later questions depend on this.</p>
+
+            <fieldset id="who">
+              <legend>Who is this for? <abbr class="req" title="required">*</abbr></legend>
+              <div class="choice-grid cols-2">
+                <label class="choice">
+                  <input type="radio" name="who" id="who-me" value="me" data-summary="Just me">
+                  <span class="choice-title">Just me</span>
+                  <span class="choice-meta">I am the client</span>
+                </label>
+                <label class="choice">
+                  <input type="radio" name="who" id="who-business" value="business" data-summary="A business">
+                  <span class="choice-title">A business</span>
+                  <span class="choice-meta">I am writing for a company</span>
+                </label>
+              </div>
+              <p class="field-error" id="who-error" hidden></p>
+            </fieldset>
+
+            <fieldset id="need">
+              <legend>What do you need? <abbr class="req" title="required">*</abbr></legend>
+              <div class="choice-grid cols-2">
+                <label class="choice">
+                  <input type="radio" name="need" id="need-client" value="client" data-summary="Become a client">
+                  <span class="choice-title">Become a client</span>
+                  <span class="choice-meta">I am new here</span>
+                </label>
+                <label class="choice">
+                  <input type="radio" name="need" id="need-quote" value="quote" data-summary="A quote">
+                  <span class="choice-title">A quote</span>
+                  <span class="choice-meta">Tell me what it would cost</span>
+                </label>
+                <label class="choice">
+                  <input type="radio" name="need" id="need-schedule" value="schedule" data-summary="Schedule something">
+                  <span class="choice-title">Schedule something</span>
+                  <span class="choice-meta">I need a time</span>
+                </label>
+                <label class="choice">
+                  <input type="radio" name="need" id="need-question" value="question" data-summary="Ask a question">
+                  <span class="choice-title">Ask a question</span>
+                  <span class="choice-meta">I need an answer</span>
+                </label>
+              </div>
+              <p class="field-error" id="need-error" hidden></p>
+            </fieldset>
+          </section>
+
+          <section class="step" id="step-about" aria-labelledby="about-title" hidden>
+            <h2 id="about-title" tabindex="-1">About you</h2>
+            <p class="step-lead">How the business would reach you about this request.</p>
+
+            <div class="grid two">
+              <div class="field">
+                <label for="first-name">First name <abbr class="req" title="required">*</abbr></label>
+                <input type="text" id="first-name" autocomplete="given-name" maxlength="60" aria-describedby="first-name-error">
+                <p class="field-error" id="first-name-error" hidden></p>
+              </div>
+              <div class="field">
+                <label for="last-name">Last name <abbr class="req" title="required">*</abbr></label>
+                <input type="text" id="last-name" autocomplete="family-name" maxlength="60" aria-describedby="last-name-error">
+                <p class="field-error" id="last-name-error" hidden></p>
+              </div>
+            </div>
+
+            <div class="grid two">
+              <div class="field">
+                <label for="email">Email <abbr class="req" title="required">*</abbr></label>
+                <input type="email" id="email" autocomplete="email" inputmode="email" maxlength="80" placeholder="name@example.com" aria-describedby="email-error">
+                <p class="field-error" id="email-error" hidden></p>
+              </div>
+              <div class="field">
+                <label for="phone">Phone <abbr class="req" title="required">*</abbr></label>
+                <input type="tel" id="phone" autocomplete="tel" inputmode="tel" placeholder="(555) 010-0142" aria-describedby="phone-hint phone-error">
+                <p class="hint" id="phone-hint">The business would use this only about this request.</p>
+                <p class="field-error" id="phone-error" hidden></p>
+              </div>
+            </div>
+
+            <div id="company-fields" hidden>
+              <p class="note">You said this is for a business, so the company name is part of the request.</p>
+              <div class="field">
+                <label for="company-name">Company name <abbr class="req" title="required">*</abbr></label>
+                <input type="text" id="company-name" autocomplete="organization" maxlength="80" aria-describedby="company-name-error">
+                <p class="field-error" id="company-name-error" hidden></p>
+              </div>
+            </div>
+          </section>
+
+          <section class="step" id="step-details" aria-labelledby="details-title" hidden>
+            <h2 id="details-title" tabindex="-1">The details</h2>
+            <p class="step-lead">These questions are for <strong id="details-context">the request you chose</strong>. <button type="button" class="text-btn" id="change-request">Choose a different request</button></p>
+            <p class="field-error" id="details-context-error" hidden></p>
+
+            <div id="panel-client" hidden>
+              <div class="field">
+                <label for="help-with">What do you need help with? <abbr class="req" title="required">*</abbr></label>
+                <textarea id="help-with" maxlength="1000" aria-describedby="help-with-hint help-with-error"></textarea>
+                <p class="hint" id="help-with-hint">A few sentences is enough.</p>
+                <p class="field-error" id="help-with-error" hidden></p>
+              </div>
+              <fieldset id="before">
+                <legend>Have you worked with us before? <abbr class="req" title="required">*</abbr></legend>
+                <div class="choice-grid cols-2">
+                  <label class="choice">
+                    <input type="radio" name="before" id="before-yes" value="yes" data-summary="Yes">
+                    <span class="choice-title">Yes</span>
+                  </label>
+                  <label class="choice">
+                    <input type="radio" name="before" id="before-no" value="no" data-summary="No">
+                    <span class="choice-title">No</span>
+                  </label>
+                </div>
+                <p class="field-error" id="before-error" hidden></p>
+              </fieldset>
+              <div id="before-fields" hidden>
+                <div class="field">
+                  <label for="before-note">What should we already know? <abbr class="req" title="required">*</abbr></label>
+                  <textarea id="before-note" maxlength="600" aria-describedby="before-note-error"></textarea>
+                  <p class="field-error" id="before-note-error" hidden></p>
+                </div>
+              </div>
+              <div class="field">
+                <label for="start-date">When would you like to start? <abbr class="req" title="required">*</abbr></label>
+                <input type="date" id="start-date" aria-describedby="start-date-error">
+                <p class="field-error" id="start-date-error" hidden></p>
+              </div>
+            </div>
+
+            <div id="panel-quote" hidden>
+              <div class="field">
+                <label for="quote-work">Describe the work <abbr class="req" title="required">*</abbr></label>
+                <textarea id="quote-work" maxlength="1000" aria-describedby="quote-work-hint quote-work-error"></textarea>
+                <p class="hint" id="quote-work-hint">What you want done, in plain words.</p>
+                <p class="field-error" id="quote-work-error" hidden></p>
+              </div>
+              <fieldset id="deadline">
+                <legend>Do you have a date you need this by? <abbr class="req" title="required">*</abbr></legend>
+                <div class="choice-grid cols-2">
+                  <label class="choice">
+                    <input type="radio" name="deadline" id="deadline-yes" value="yes" data-summary="Yes">
+                    <span class="choice-title">Yes</span>
+                  </label>
+                  <label class="choice">
+                    <input type="radio" name="deadline" id="deadline-no" value="no" data-summary="No">
+                    <span class="choice-title">No</span>
+                  </label>
+                </div>
+                <p class="field-error" id="deadline-error" hidden></p>
+              </fieldset>
+              <div id="deadline-fields" hidden>
+                <div class="field">
+                  <label for="deadline-date">Needed by <abbr class="req" title="required">*</abbr></label>
+                  <input type="date" id="deadline-date" aria-describedby="deadline-date-error">
+                  <p class="field-error" id="deadline-date-error" hidden></p>
+                </div>
+              </div>
+            </div>
+
+            <div id="panel-schedule" hidden>
+              <div class="field">
+                <label for="schedule-what">What should we schedule? <abbr class="req" title="required">*</abbr></label>
+                <textarea id="schedule-what" maxlength="400" aria-describedby="schedule-what-hint schedule-what-error"></textarea>
+                <p class="hint" id="schedule-what-hint">A sentence is enough.</p>
+                <p class="field-error" id="schedule-what-error" hidden></p>
+              </div>
+              <div class="field">
+                <label for="schedule-date">Preferred date <abbr class="req" title="required">*</abbr></label>
+                <input type="date" id="schedule-date" aria-describedby="schedule-date-error">
+                <p class="field-error" id="schedule-date-error" hidden></p>
+              </div>
+              <fieldset id="schedule-time">
+                <legend>Time of day <abbr class="req" title="required">*</abbr></legend>
+                <div class="choice-grid cols-3">
+                  <label class="choice">
+                    <input type="radio" name="schedule-time" id="time-morning" value="morning" data-summary="Morning">
+                    <span class="choice-title">Morning</span>
+                    <span class="choice-meta">8:00 to noon</span>
+                  </label>
+                  <label class="choice">
+                    <input type="radio" name="schedule-time" id="time-afternoon" value="afternoon" data-summary="Afternoon">
+                    <span class="choice-title">Afternoon</span>
+                    <span class="choice-meta">Noon to 4:00</span>
+                  </label>
+                  <label class="choice">
+                    <input type="radio" name="schedule-time" id="time-evening" value="evening" data-summary="Evening">
+                    <span class="choice-title">Evening</span>
+                    <span class="choice-meta">4:00 to 6:00</span>
+                  </label>
+                </div>
+                <p class="field-error" id="schedule-time-error" hidden></p>
+              </fieldset>
+              <fieldset id="place">
+                <legend>Where should this happen? <abbr class="req" title="required">*</abbr></legend>
+                <div class="choice-grid">
+                  <label class="choice">
+                    <input type="radio" name="place" id="place-business" value="business" data-summary="At the business">
+                    <span class="choice-title">At your place of business</span>
+                  </label>
+                  <label class="choice">
+                    <input type="radio" name="place" id="place-address" value="address" data-summary="At another address">
+                    <span class="choice-title">At another address</span>
+                    <span class="choice-meta">We'll ask for the street, city, and ZIP</span>
+                  </label>
+                  <label class="choice">
+                    <input type="radio" name="place" id="place-none" value="none" data-summary="No particular place">
+                    <span class="choice-title">No particular place</span>
+                    <span class="choice-meta">No address needed</span>
+                  </label>
+                </div>
+                <p class="field-error" id="place-error" hidden></p>
+              </fieldset>
+              <div id="address-fields" hidden>
+                <div class="field">
+                  <label for="address">Street address <abbr class="req" title="required">*</abbr></label>
+                  <input type="text" id="address" autocomplete="street-address" maxlength="120" aria-describedby="address-error">
+                  <p class="field-error" id="address-error" hidden></p>
+                </div>
+                <div class="grid city">
+                  <div class="field">
+                    <label for="city">City <abbr class="req" title="required">*</abbr></label>
+                    <input type="text" id="city" autocomplete="address-level2" maxlength="60" aria-describedby="city-error">
+                    <p class="field-error" id="city-error" hidden></p>
+                  </div>
+                  <div class="field">
+                    <label for="state">State <abbr class="req" title="required">*</abbr></label>
+                    <select id="state" autocomplete="address-level1" aria-describedby="state-error"></select>
+                    <p class="field-error" id="state-error" hidden></p>
+                  </div>
+                  <div class="field">
+                    <label for="zip">ZIP code <abbr class="req" title="required">*</abbr></label>
+                    <input type="text" id="zip" autocomplete="postal-code" inputmode="numeric" maxlength="10" placeholder="00000" aria-describedby="zip-error">
+                    <p class="field-error" id="zip-error" hidden></p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div id="panel-question" hidden>
+              <div class="field">
+                <label for="question-text">Your question <abbr class="req" title="required">*</abbr></label>
+                <textarea id="question-text" maxlength="1000" aria-describedby="question-text-error"></textarea>
+                <p class="field-error" id="question-text-error" hidden></p>
+              </div>
+              <fieldset id="urgent">
+                <legend>Do you need an answer by a certain date? <abbr class="req" title="required">*</abbr></legend>
+                <div class="choice-grid cols-2">
+                  <label class="choice">
+                    <input type="radio" name="urgent" id="urgent-yes" value="yes" data-summary="Yes">
+                    <span class="choice-title">Yes</span>
+                  </label>
+                  <label class="choice">
+                    <input type="radio" name="urgent" id="urgent-no" value="no" data-summary="No">
+                    <span class="choice-title">No</span>
+                  </label>
+                </div>
+                <p class="field-error" id="urgent-error" hidden></p>
+              </fieldset>
+              <div id="urgent-fields" hidden>
+                <div class="field">
+                  <label for="answer-date">Answer by <abbr class="req" title="required">*</abbr></label>
+                  <input type="date" id="answer-date" aria-describedby="answer-date-error">
+                  <p class="field-error" id="answer-date-error" hidden></p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="step" id="step-file" aria-labelledby="file-title" hidden>
+            <h2 id="file-title" tabindex="-1">A file, if you have one</h2>
+            <p class="step-lead">A photo, a PDF, or nothing. The preview stays in this browser. It is not uploaded.</p>
+
+            <fieldset id="attach">
+              <legend>Do you have a file to include? <abbr class="req" title="required">*</abbr></legend>
+              <div class="choice-grid cols-2">
+                <label class="choice">
+                  <input type="radio" name="attach" id="attach-yes" value="yes" data-summary="A file is attached">
+                  <span class="choice-title">Yes, I'll attach one</span>
+                </label>
+                <label class="choice">
+                  <input type="radio" name="attach" id="attach-no" value="no" data-summary="No file">
+                  <span class="choice-title">No file</span>
+                </label>
+              </div>
+              <p class="field-error" id="attach-error" hidden></p>
+            </fieldset>
+
+            <div id="attach-fields" hidden>
+              <div class="upload">
+                <label for="request-file">File <abbr class="req" title="required">*</abbr></label>
+                <p class="hint" id="file-hint">JPG, PNG, WEBP, GIF, or PDF, up to 5 MB. Use the sample if you would rather not attach a real file.</p>
+                <input id="request-file" type="file" accept="image/jpeg,image/png,image/webp,image/gif,application/pdf,.jpg,.jpeg,.png,.webp,.gif,.pdf" aria-describedby="file-hint request-file-error">
+                <button type="button" class="btn btn-secondary btn-small" id="sample-file">Use a sample file</button>
+                <p class="field-error" id="request-file-error" hidden></p>
+                <div class="preview" id="file-preview" hidden>
+                  <img id="file-preview-img" alt="">
+                  <p class="file-meta" id="file-preview-meta"></p>
+                  <button type="button" class="text-btn" data-clear="file">Remove file</button>
+                </div>
+              </div>
+              <div class="field">
+                <label for="file-note">What is this file? <abbr class="req" title="required">*</abbr></label>
+                <input type="text" id="file-note" maxlength="80" placeholder="A photo, a list, a signed page" aria-describedby="file-note-error">
+                <p class="field-error" id="file-note-error" hidden></p>
+              </div>
+            </div>
+          </section>
+
+          <section class="step" id="step-sign" aria-labelledby="sign-title" hidden>
+            <h2 id="sign-title" tabindex="-1">Agreement and signature</h2>
+            <p class="step-lead">Read the short note, then sign with your name. This is sample text for a fictional business.</p>
+
+            <h3 class="policy-title">How this request is used</h3>
+            <div class="policy" tabindex="0" aria-label="How this request is used">
+              <p>Sample Company uses what you enter to respond to this request. We do not sell it. People who need it to do the work may see it. In a real business, this acknowledgment is stored with your request. This is sample text, not a real privacy policy or a contract.</p>
+            </div>
+            <label class="check">
+              <input type="checkbox" id="agree-ok" aria-describedby="agree-ok-error">
+              <span>I have read this and I agree to it. <abbr class="req" title="required">*</abbr></span>
+            </label>
+            <p class="field-error" id="agree-ok-error" hidden></p>
+
+            <div class="sign-box">
+              <div class="field">
+                <label for="signature">Type your full name <abbr class="req" title="required">*</abbr></label>
+                <input type="text" id="signature" class="signature-input" maxlength="80" autocomplete="name" aria-describedby="signature-hint signature-error">
+                <p class="hint" id="signature-hint">Type your first and last name, the same way you entered them.</p>
+                <p class="field-error" id="signature-error" hidden></p>
+              </div>
+              <p class="sign-date">Dated <strong id="sign-date"></strong></p>
+              <label class="check">
+                <input type="checkbox" id="signature-intent" aria-describedby="signature-intent-error">
+                <span>I intend this typed name to be my electronic signature. <abbr class="req" title="required">*</abbr></span>
+              </label>
+              <p class="field-error" id="signature-intent-error" hidden></p>
+              <p class="hint">A real form can store that name with the date and time. Some businesses use a drawn signature instead. Nothing you type here is stored.</p>
+            </div>
+          </section>
+
+          <section class="step" id="step-review" aria-labelledby="review-title" hidden>
+            <h2 id="review-title" tabindex="-1">Review and finish</h2>
+            <p class="step-lead">Check each section. Finishing does not send this form.</p>
+            <div id="review-body"></div>
+          </section>
+
+          <div class="actions">
+            <button type="button" class="btn btn-secondary" id="back" hidden>Back</button>
+            <button type="button" class="btn btn-primary" id="next">Continue</button>
+          </div>
+          <p class="reassure" id="reassure">Your answers stay in this browser tab.</p>
+        </div>
+
+        <div id="confirmation" hidden>
+          <div class="done-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="32" height="32">
+              <path d="M5 12.5 9.2 17 19 7" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <h2 id="done-title" tabindex="-1">Request finished</h2>
+          <p>This is the screen a person would see after sending the form. This demo stops here: nothing was saved, and no one was notified.</p>
+          <p id="done-recap"></p>
+          <h3>What would happen next for a real business</h3>
+          <ol class="next-list">
+            <li>The answers land in an inbox, a spreadsheet, or both. Nobody copies them over by hand.</li>
+            <li>The file, if there was one, stays with those answers.</li>
+            <li id="route-line"></li>
+            <li>The person who needs it opens one place, instead of asking the customer to say it all again.</li>
+          </ol>
+          <p>Sample reference <span class="ref" id="demo-ref"></span></p>
+          <p class="hint">That number was created in this browser for the walkthrough. It is not a real confirmation, and it disappears when you refresh the page.</p>
+          <div class="actions">
+            <button type="button" class="btn btn-secondary" id="restart">Start over</button>
+            <a class="btn btn-primary" href="../">Back to portfolio</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Sample Company is fictional. This demo was built by Tom Knowlton.</p>
+      <p><a href="../">Portfolio</a> · <a href="../automate/">What I automate</a> · <a href="../pricing/">Pricing</a> · <a href="../case-studies/">Case studies</a> · <a href="mailto:softwaredevr@gmail.com">softwaredevr@gmail.com</a></p>
+    </div>
+  </footer>
+  <script src="request.js"></script>
+  <script src="../assets/js/visit-beacon.js"></script>
+</body>
+</html>

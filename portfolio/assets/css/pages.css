@@ -323,7 +323,22 @@ h3 { font-size: 20px; margin-bottom: 12px; }
 
 .clinic-head { margin: 18px 0 8px; }
 
+.clinic-mark { margin: 0 0 12px; }
+
 .clinic-head .lede { margin-top: 0; color: var(--muted); font-size: 16px; }
+
+.intro { margin: 16px 0 22px; color: var(--ink); }
+
+.anchor-card { scroll-margin-top: var(--sticky); }
+
+.review-file img {
+  display: block;
+  max-width: 320px;
+  margin-top: 8px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: #fff;
+}
 
 .step-status {
   margin: 0 0 14px;

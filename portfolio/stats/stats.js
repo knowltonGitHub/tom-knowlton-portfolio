@@ -5,7 +5,9 @@
   var PAGE_LABELS = {
     "/portfolio/": "Portfolio",
     "/portfolio/case-studies/": "Case Studies",
+    "/portfolio/demo/": "Sample form",
     "/portfolio/demo/intake/": "Intake Demo",
+    "/portfolio/automate/": "What I automate",
     "/portfolio/industries/": "Industries",
     "/portfolio/industries/veterinary/": "Veterinary",
     "/portfolio/industries/dental/": "Dental",
@@ -19,7 +21,9 @@
   var KNOWN_PAGES = [
     "/portfolio/",
     "/portfolio/case-studies/",
+    "/portfolio/demo/",
     "/portfolio/demo/intake/",
+    "/portfolio/automate/",
     "/portfolio/industries/",
     "/portfolio/industries/veterinary/",
     "/portfolio/industries/dental/",
