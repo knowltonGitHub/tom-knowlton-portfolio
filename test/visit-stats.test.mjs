@@ -497,7 +497,10 @@ describe("new portfolio pages", () => {
     assert.match(pilot, /noindex,\s*nofollow/);
     assert.match(pilot, /Central Valley Property Management/);
     assert.match(pilot, /no charge|no-cost|At no charge/i);
-    assert.match(pilot, /SOC 2 Type II/);
+    assert.match(pilot, /not affiliated with Jotform/);
+    assert.match(pilot, /You confirm that plan meets your requirements/);
+    assert.equal(pilot.includes("SOC 2"), false);
+    assert.equal(/encrypted at rest/i.test(pilot), false);
     assert.match(pilot, /href="\.\.\/\.\.\/pricing\/"/);
     for (const file of publicPages) {
       const html = readFileSync(new URL(file, root), "utf8");
@@ -515,6 +518,9 @@ describe("new portfolio pages", () => {
       assert.equal(html.includes("industry-demo.js"), false, file);
       assert.match(html, /href="\.\.\/\.\.\/demo\/"/, file);
       assert.match(html, /What I automate/, file);
+      assert.match(html, /not affiliated with Jotform/, file);
+      assert.match(html, /confirm that plan meets your requirements/, file);
+      assert.equal(/encrypted at rest|SOC 2|HIPAA/i.test(html), false, file);
       assert.equal(html.includes("<form"), false, file);
       assert.equal(/phone call|stop by|in-person|zoom\.us|video call/i.test(html), false, file);
     }
@@ -532,11 +538,20 @@ describe("new portfolio pages", () => {
     assert.equal(script.includes("localStorage"), false);
 
     const pricing = readFileSync(new URL("portfolio/pricing/index.html", root), "utf8");
-    for (const amount of ["$1,500", "$2,800", "$150", "$350", "$650", "$125"]) {
+    for (const amount of ["$750", "$1,500", "$2,800", "$150", "$300", "$125"]) {
       assert.equal(pricing.includes(amount), true, amount);
     }
+    assert.equal(pricing.includes("$350"), false);
+    assert.equal(pricing.includes("$650"), false);
     assert.equal(pricing.includes("Form and routing"), false);
-    assert.match(pricing, /SOC 2 Type II/);
+    assert.match(pricing, /optional monthly plan to keep it running/);
+    assert.match(pricing, /not affiliated with Jotform/);
+    assert.match(pricing, /You confirm that plan meets your requirements/);
+    assert.match(pricing, /Two rounds of changes/);
+    assert.match(pricing, /Payment processing is not included/);
+    assert.equal(pricing.includes("SOC 2"), false);
+    assert.equal(pricing.includes("HIPAA"), false);
+    assert.equal(/encrypted at rest/i.test(pricing), false);
     assert.match(pricing, /Enterprise/);
 
     const config = readFileSync(new URL("netlify.toml", root), "utf8");
