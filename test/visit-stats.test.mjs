@@ -549,6 +549,13 @@ describe("new portfolio pages", () => {
     assert.match(pricing, /You confirm that plan meets your requirements/);
     assert.match(pricing, /Two rounds of changes/);
     assert.match(pricing, /Payment processing is not included/);
+    assert.match(pricing, /Care Essentials/);
+    assert.match(pricing, /Care Plus/);
+    assert.match(pricing, /Email reply within 1 business day/);
+    assert.match(pricing, /Same-business-day email reply/);
+    assert.match(pricing, /cancel any time by email/);
+    assert.equal(pricing.includes("Email support"), false);
+    assert.equal(pricing.includes("Priority maintenance"), false);
     assert.equal(pricing.includes("SOC 2"), false);
     assert.equal(pricing.includes("HIPAA"), false);
     assert.equal(/encrypted at rest/i.test(pricing), false);
