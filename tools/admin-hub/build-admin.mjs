@@ -28,7 +28,6 @@ const TZ = "America/Denver";
 const contentDir = path.resolve(args.content);
 const outDir = path.resolve(args.out);
 const manifest = JSON.parse(fs.readFileSync(path.join(contentDir, "manifest.json"), "utf8"));
-const css = fs.readFileSync(path.join(here, "templates/admin.css"), "utf8");
 const layout = fs.readFileSync(path.join(here, "templates/layout.html"), "utf8");
 
 const esc = (s) =>
@@ -98,7 +97,6 @@ function renderDoc(src) {
 function page({ title, body, activeHome }) {
   return layout
     .replace("{{TITLE}}", () => esc(title))
-    .replace("{{CSS}}", () => css)
     .replace("{{NAV_HOME}}", activeHome ? ' aria-current="page"' : "")
     .replace("{{BODY}}", () => body)
     .replace("{{SYNCED}}", () => esc(synced));
