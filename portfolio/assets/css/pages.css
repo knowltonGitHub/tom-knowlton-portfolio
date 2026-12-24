@@ -766,6 +766,7 @@ input[type="range"] { width: 100%; accent-color: var(--navy); }
 @media (min-width: 700px) {
   .card { padding: 36px 40px; }
   .card-grid { grid-template-columns: 1fr 1fr; }
+  .card-grid > :last-child:nth-child(odd) { grid-column: 1 / -1; }
   .choice-grid.cols-2 { grid-template-columns: 1fr 1fr; }
   .choice-grid.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
   .grid.two { grid-template-columns: 1fr 1fr; }
@@ -935,6 +936,7 @@ input[type="range"] { width: 100%; accent-color: var(--navy); }
 .contact-layout {
   display: grid;
   gap: 18px;
+  margin-top: 18px;
 }
 
 .contact-honeypot {
